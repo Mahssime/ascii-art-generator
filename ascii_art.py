@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import sys
 import time
+import math
 import random
 import os
 
@@ -136,7 +137,7 @@ def animate_wave(text):
         while True:
             output = ""
             for i, row in enumerate(rows):
-                offset = int(2 * (1 + __import__('math').sin((t + i) * 0.5)))
+                offset = int(2 * (1 + math.sin((t + i) * 0.5)))
                 color = COLORS[(t + i) % len(COLORS)]
                 output += color + " " * offset + row + RESET + "\n"
             sys.stdout.write("\033[{}A".format(len(rows)))
